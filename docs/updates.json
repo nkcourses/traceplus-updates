@@ -1,13 +1,11 @@
 {
-  "latest": "1.13.0",
+  "latest": "1.13.1",
   "released": "2026-12-11",
-  "headline": "Trace+ now works across every project in a Premiere Production.",
+  "headline": "Choose which projects of a Production Trace+ lists, and the Project view now stays put.",
   "url": "https://nkcourses.github.io/traceplus-updates/#history",
   "notes": [
-    "Select a clip and a new group, Other projects in this Production, lists every sequence in the other projects that uses the same file, including projects you don't have open",
-    "Click one of those rows and Trace+ opens that project, opens the sequence and takes you to the clip in the timeline",
-    "In the Project view, a file used in another project of the Production counts as used, is tagged OTHER PROJECT, and is never offered for Move to _UNUSED or counted in the GBs you could free",
-    "Other projects are read as last saved, so save them to bring in your latest changes. Trace+ checks for newly saved projects every 20 seconds",
-    "Projects that are not part of a Production work exactly as before"
+    "Press Choose… in Other projects in this Production to pick which projects are listed. Tick a folder to take all of its projects. Your choice is remembered for that Production",
+    "Clips used in projects you didn't choose are still counted as used, so they are never filed away as unused",
+    "Selecting a clip in Premiere while you're in the Project view keeps you there. Trace+ finds the clip in the list and highlights it, and This cut is one press away"
   ]
 }
