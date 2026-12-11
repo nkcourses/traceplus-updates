@@ -473,11 +473,13 @@
     <tr><td>Nothing, then press <strong>Project</strong> on the switch</td><td><a href="#project">The whole
       project</a> – every media file, used and unused</td></tr>
   </table>
-  <p><strong>A selection always wins.</strong> Click a clip while you are in the project view and
-  the plugin follows you to that clip. With <a href="#timeline">Follow timeline clicks</a> on, a clip
+  <p><strong>A selection always wins, except in the Project view.</strong> In This cut, click a clip
+  and the plugin follows you to that clip. In the Project view, selecting one clip in the Project panel
+  keeps you there: Trace+ finds that clip's file in the list, opens the Used or Not used half it is
+  in, highlights the row and scrolls to it. Press <strong>This cut</strong> to see its uses. With <a href="#timeline">Follow timeline clicks</a> on, a clip
   you click <em>in a sequence</em> counts as a selection too. A clip you click in the Project panel
   stays on screen until you click a different clip in the sequence. Project view is sticky rather than automatic: press <strong>Project</strong>
-  to go there, and it stays until you select something or press <strong>This cut</strong>.</p>
+  to go there, and it stays until you press <strong>This cut</strong>.</p>
   <p><strong>Each project remembers where you were.</strong> For the rest of the session, every
   project you open keeps its own view, list, sort, hidden rows and ticked rows. Switch to another
   project and back, or close one and open it again, and it comes back as you left it. A project you
@@ -779,6 +781,18 @@
   <p>Click a row in the other-projects group and Trace+ opens that project, opens the sequence and
   takes you to the clip in the timeline, just like any other row. Trace+ then shows that project's
   uses, and the project you came from moves into the other-projects group.</p>
+  <h3 id="productions-choose">Choose which projects are listed</h3>
+  <p>A big Production can hold dozens of projects, one per editor or per episode. Press
+  <strong>Choose…</strong> in the <strong>Other projects in this Production</strong> group to pick
+  which of them the group lists. Projects are grouped by the folder they sit in, and ticking a folder
+  takes all of its projects. Press <strong>Done</strong> and the list keeps only the projects you
+  chose; the group's heading says how many that is. Your choice is remembered for that Production, and
+  a project added to the Production later starts unticked.</p>
+  <div class="note">
+    <p><b>Every project still protects its clips.</b> Choosing only trims the list. Trace+ still reads
+    every project in the Production, so a file used in a project you didn't choose still counts as
+    <strong>used</strong> in the Project view and is never offered to <strong>Move to _UNUSED</strong>.</p>
+  </div>
   <p>A normal project, one that isn't in a Production, works exactly as before.</p>
 
   <h2 id="unused">What counts as unused</h2>
