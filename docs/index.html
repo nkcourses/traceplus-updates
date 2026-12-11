@@ -269,6 +269,7 @@
   <a href="#projectlists">The other lists</a>
 
   <h4>Reading the project</h4>
+  <a href="#productions">Productions</a>
   <a href="#unused">What counts as unused</a>
   <a href="#weight">How much disk space</a>
   <a href="#duplicates">Duplicates and empty bins</a>
@@ -753,6 +754,32 @@
   </table>
   <p>Every section has its own tick box because the sections answer different questions: somebody
   labelling the duplicates does not want the unused rows ticked as well.</p>
+
+  <h2 id="productions">Productions</h2>
+  <p>If your project is part of a Premiere <strong>Production</strong>, Trace+ also reads the other
+  projects in it, including ones you don't have open. Nothing to switch on: it notices the Production
+  by itself.</p>
+  <table>
+    <tr><th>Where</th><th>What you see</th></tr>
+    <tr><td><strong>One clip</strong></td><td>Under the clip's own uses, a group called
+      <strong>Other projects in this Production</strong> lists every sequence in the other projects
+      that uses the same media file, with the project's name and when it was last saved. Each row is
+      tagged <strong>OTHER PROJECT</strong>.</td></tr>
+    <tr><td><strong>The whole project</strong></td><td>A file that is used in another project of the
+      Production counts as <strong>used</strong>, even if nothing in this project uses it. It is tagged
+      <strong>OTHER PROJECT</strong>, it is never offered to <strong>Move to _UNUSED</strong>, and it is
+      not counted in the GBs you could free.</td></tr>
+  </table>
+  <div class="note warn">
+    <p><b>The other projects show as last saved.</b> Premiere doesn't let a plugin read a project
+    that isn't the one you're working in, so Trace+ reads the other projects' saved files instead.
+    Anything you have changed in another project since its last save won't show until you save it.
+    Trace+ checks for newly saved projects every 20 seconds.</p>
+  </div>
+  <p>A row in the other-projects group can't take you to that cut, because a plugin can't open a
+  sequence in another project. Open that project from the <strong>Production</strong> panel and select
+  the clip there.</p>
+  <p>A normal project, one that isn't in a Production, works exactly as before.</p>
 
   <h2 id="unused">What counts as unused</h2>
   <p>This is the number the whole plugin rests on, so it is worth knowing exactly what it means.</p>
@@ -1666,8 +1693,10 @@
       is what most people will tell you. A UXP <em>hybrid</em> plugin – one carrying a small native
       add-on, Premiere 26.2 and up – can register a shortcut with the operating system, which is how
       the plugins that do have one manage it. Trace+ does not ship a native add-on today.</td></tr>
-    <tr><td class="no">Search other or unopened projects</td><td>The API cannot reach a project that
-      is not open. Productions are out for the same reason.</td></tr>
+    <tr><td class="no">Search projects outside a Production</td><td>The API cannot reach a project that
+      is not open. Inside a <a href="#productions">Production</a> Trace+ reads the other projects'
+      saved files instead, so it sees them as last saved, and it can't jump to a cut in another
+      project.</td></tr>
     <tr><td class="no">Read what is inside a file</td><td>It reads file <em>sizes</em> and nothing
       else. See <a href="#privacy">Privacy</a>.</td></tr>
   </table>
@@ -1706,8 +1735,10 @@
   find what you archived.</p>
 
   <h3>Does it work with Productions?</h3>
-  <p>It reads the project that is open. It cannot see the other projects in a Production, because the
-  API cannot reach a project that is not open.</p>
+  <p>Yes. Trace+ reads every project in the Production, including ones that aren't open, so a clip
+  used in another project shows up under <strong>Other projects in this Production</strong> and is
+  never listed as unused. The other projects are read as last saved. See
+  <a href="#productions">Productions</a>.</p>
 
   <h3>What happens if I remove the licence from a computer?</h3>
   <p>Nothing you have already done is affected – labels, markers and archived bins are ordinary parts
