@@ -283,7 +283,7 @@
   <a href="#rules">Filtering the list</a>
   <a href="#hiding">Hiding rows</a>
   <a href="#rowlabels">What each row is</a>
-  <a href="#repeats">Repeats and sections</a>
+  <a href="#repeats">Repeats and different parts</a>
   <a href="#markers">Markers</a>
   <a href="#archive">Move to a bin</a>
   <a href="#putback">Putting it back</a>
@@ -495,16 +495,16 @@
   <h2 id="clip">One clip</h2>
   <p>The same list of uses as the free plugin, with a few additions.</p>
   <p>At the top are two big panes. The <strong>used</strong> pane counts the uses, with the number
-  of sections and their total length under it. The <strong>never used</strong> pane shows how much
+  of different parts and their total length under it. The <strong>never used</strong> pane shows how much
   of the source nothing points at, and how many spans that is. Press either pane to list it.</p>
 
   <h3 id="clipviews">Three ways to see it</h3>
   <p>The three buttons at the top right switch between Premiere's own three views:
   <strong>List view</strong>, <strong>List with thumbnails</strong> and <strong>Icon view</strong>.
   Each use is a frame from the middle of that use, with its timecode in the sequence, its length,
-  and its REPEAT or OTHER tag.</p>
+  and its PART, REPEAT or USED ONCE tags.</p>
   <figure class="trio">
-    <img src="assets/plus-clipview-list.png" alt="Trace+ in List view: one row per use with its timecode, length and OTHER tag.">
+    <img src="assets/plus-clipview-list.png" alt="Trace+ in List view: one row per use with its timecode, length and tags.">
     <img src="assets/plus-clipview-thumbs.png" alt="Trace+ in List with thumbnails: each use has a frame beside its timecode, length and tags.">
     <img src="assets/plus-clipview-icons.png" alt="Trace+ in Icon view: each use is a large frame with its timecode and length under it.">
     <figcaption>List view, List with thumbnails and Icon view. The slider in the bottom bar sizes
@@ -541,9 +541,9 @@
   <strong>All cuts</strong> shows every sequence the clip is in, and <strong>Hide old</strong> shows
   every sequence except the ones that look archived or superseded. See
   <a href="#activeonly">Only the cut you have open</a>.</p>
-  <p>Above the list, <strong>All · Repeat · Other · Retimed · Unused</strong> narrows what you are
+  <p>Above the list, <strong>All · Repeat · Used once · Retimed · Unused</strong> narrows what you are
   looking at. The first four are about the <em>uses</em> – see <a href="#repeats">Repeats and
-  sections</a> and <a href="#retimed">Retimed uses</a>. The last is the other side of the coin.</p>
+  different parts</a> and <a href="#retimed">Retimed uses</a>. The last is the other side of the coin.</p>
 
   <h3 id="unusedparts">The parts you never used</h3>
   <figure>
@@ -1134,54 +1134,37 @@
     through, so it applies to the sections of the project view rather than to a clip's uses.</p>
   </div>
 
-  <h2 id="repeats">Repeats and sections</h2>
+  <h2 id="repeats">Repeats and different parts</h2>
   <p><strong>&ldquo;Nine uses&rdquo; and &ldquo;nine different bits of footage&rdquo; are not the
   same sentence.</strong> Nine uses of one three-second cutaway and nine moments of an interview are
   opposite facts about a job, and the use count alone cannot tell them apart.</p>
 
-  <p>So when they differ, the used pane says both: <em>9</em> over <em>4 sections &middot; 1m 20s</em>.
-  Four <strong>sections</strong> means four distinct stretches of the source were used; the other
-  five uses are repeats of footage already counted.</p>
+  <p>So the used pane says both: <em>9</em> over <em>4 different parts &middot; 1m 20s</em>.</p>
 
-  <p>And every use of a clip that is used more than once carries a badge saying which kind it is:</p>
-
+  <p>Each use then carries tags:</p>
   <ul>
-    <li><strong>REPEAT</strong> – this footage, again. The same stretch of the source, laid down a
-        second time.</li>
-    <li><strong>OTHER</strong> – the same clip, a <strong>different part</strong> of it.</li>
-    <li><em>neither</em> – this clip is used once.</li>
+    <li><strong>PART 1</strong>, <strong>PART 2</strong>, <strong>PART 3</strong> – which part of the
+        shot this use is, counted from the start of the clip. The same number is the same part in
+        every sequence on the list, and the tag matches the coloured bar beside it. A part used only
+        once has a grey tag. If every use is the same part, there are no PART tags.</li>
+    <li><strong>REPEAT</strong> – this part of the shot is used again somewhere.</li>
+    <li><strong>USED ONCE</strong> – the clip is used more than once, but this part of it only here.</li>
   </ul>
+  <p><strong>All · Repeat · Used once</strong> above the list narrows it to one kind.</p>
 
-  <p>Seven uses of one heartbeat effect might be seven different hits, or the same one-and-a-half
-  seconds seven times, and those are opposite facts about a sound effect. Now the row says which.</p>
-
-  <h3>Seeing one half of them</h3>
-  <p>Above the list, beside <strong>All</strong>, are two segments: <strong>Repeat</strong> shows
-  only the uses that are the same footage over again, and <strong>Other</strong> shows only the uses
-  that are a different part of the file. Each carries the number you would get. Press
-  <strong>All</strong> to see every use again. They are only worth pressing when there are both
-  kinds to separate – a clip whose uses are all repeats has nothing to narrow to.</p>
-
-  <figure>
-    <img src="assets/plus-repeats.gif" alt="Seven uses of one sound effect listed in Trace+, three badged REPEAT and four badged OTHER, then Repeat pressed above the list to leave only the three repeats.">
-    <figcaption><strong>Three of the seven are the same 1s19 of audio.</strong> The badges say which;
-      one press leaves only those.</figcaption>
+  <figure style="max-width:420px">
+    <img src="assets/plus-clipview-thumbs.png" alt="Six uses of one interview clip in Trace+. Uses of the same part share a PART number and a colour, and the one part used a single time is tagged USED ONCE.">
+    <figcaption><strong>Six uses, 3 different parts.</strong> The number and the colour say which uses are
+      the same footage.</figcaption>
   </figure>
 
   <div class="note">
-    <p><b>It is not shown when it would say nothing.</b> A clip cut into nine different places reads
-    <em>9 uses</em> with no section count, because &ldquo;9 uses &middot; 9 sections&rdquo; on every
-    clip is a line people stop reading.</p>
-    <p><b>Every member of a group is badged, not just the later ones.</b> Two uses of one section are
-    repeats of <em>each other</em> &mdash; picking one to call the original would invent an order
-    your project does not have.</p>
-    <p><b>REPEAT means nearly the same range, not merely an overlap.</b> The test is whether the two
-    uses share at least nine tenths of the <em>longer</em> of them, so re-trimming a cutaway by a few
-    frames is still a repeat &mdash; while a short pick-up taken out of a long take is an
-    <strong>OTHER</strong>, which is what it is.</p>
-    <p><b>OTHER does not need an overlap at all.</b> It is not &ldquo;nearly a repeat&rdquo;; it is the
-    other answer to the same question, and two uses that share no footage are the clearest case of
-    it.</p>
+    <p><b>Two slightly different trims are one part.</b> They count as the same part when they share
+    at least nine tenths of the longer one, so re-trimming a cutaway by a few frames does not make it
+    a new part. A short pick-up taken out of a long take is a part of its own.</p>
+    <p><b>Every repeat is tagged, not just the later ones.</b> Two uses of one part are repeats of
+    <em>each other</em>. Picking one to call the original would invent an order your project does not
+    have.</p>
   </div>
 
   <!-- 🔴 ADDED 29 Sep 2026 with the Retimed chip. -->
@@ -1189,7 +1172,7 @@
   <p>A use that does not play at normal speed says so on its row: an amber tag with the speed
   (<strong>50%</strong>, <strong>200%</strong>), <strong>REV</strong> when it plays backwards, or
   <strong>HOLD</strong> when it holds a frame.
-  <strong>Retimed</strong>, beside Repeat and Other,
+  <strong>Retimed</strong>, beside Repeat and Used once,
   narrows the list to just those uses, with its count on the chip.</p>
   <ul>
     <li>It is the check before a delivery or a re-conform: every slowed, sped-up, reversed or held
@@ -1315,7 +1298,7 @@
     <em>looks</em> like an archive – that way it would offer to empty a folder you named
     <code>_OLD</code> for your own reasons. The list is a record of what it did, not a guess.</p>
   </div>
-  <p>Two shapes, in <strong>☰ &gt; Settings ▸ Organisation ▸ File unused into</strong>:</p>
+  <p>Two shapes, in <strong>☰ &gt; Settings</strong> ▸ <strong>Organisation</strong> ▸ <strong>File unused into</strong>:</p>
   <table>
     <tr><th>Mirror</th><td>Recreates each item's bin path inside the archive –
       <code>_UNUSED/Footage/Day 2</code>. Slower to look at, and it is the only version that can be
