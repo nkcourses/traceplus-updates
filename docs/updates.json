@@ -1,11 +1,12 @@
 {
-  "latest": "1.13.1",
-  "released": "2026-12-11",
-  "headline": "Choose which projects of a Production Trace+ lists, and the Project view now stays put.",
+  "latest": "1.14.0",
+  "released": "2026-12-16",
+  "headline": "See which part of a shot each use is, and thumbnails always arrive.",
   "url": "https://nkcourses.github.io/traceplus-updates/#history",
   "notes": [
-    "Press Choose… in Other projects in this Production to pick which projects are listed. Tick a folder to take all of its projects. Your choice is remembered for that Production",
-    "Clips used in projects you didn't choose are still counted as used, so they are never filed away as unused",
-    "Selecting a clip in Premiere while you're in the Project view keeps you there. Trace+ finds the clip in the list and highlights it, and This cut is one press away"
+    "Every use now says which part of the shot it is: PART 1, PART 2, PART 3. The same number is the same part in every sequence, in the colour of its bar",
+    "\"3 sections\" is now \"3 different parts\", and Other is now Used once. Two trims of one shot a few frames apart count as one part and share a colour",
+    "Thumbnails no longer stay blank until you scroll. Trace+ keeps asking until every one on screen is drawn, and tries again when Premiere is busy",
+    "Replace or slip a shot and its thumbnail changes with it, instead of keeping the old picture"
   ]
 }
